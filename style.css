@@ -49,8 +49,17 @@ body {
   font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  /* The dithered desktop, but at low contrast so it reads as texture
-     rather than noise. */
+}
+
+/* The dithered desktop, but at low contrast so it reads as texture rather
+   than noise. Painted into a fixed layer so it stays put while the window
+   scrolls — more reliable than background-attachment, which iOS Safari
+   handles poorly. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background-color: var(--desk-b);
   background-image: repeating-conic-gradient(
     var(--desk-a) 0% 25%, var(--desk-b) 0% 50%
@@ -61,6 +70,9 @@ body {
 .window {
   width: 100%;
   max-width: 25rem;
+  /* auto margins rather than the parent's align-items, so an overflowing
+     window stays centred without its top edge being clipped out of reach */
+  margin: auto;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 2px;
