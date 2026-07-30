@@ -25,6 +25,7 @@
 /* Near-monochrome, warmed a few degrees toward beige. Nothing is pure
    black or pure white — that was what read as cheap. */
 :root {
+  color-scheme: light;
   --ink: #2b2721;
   --paper: #fbf9f4;
   --line: #3f3a31;
@@ -33,19 +34,6 @@
   --desk-a: #cfc9bb;
   --desk-b: #ded9cd;
   --shade: rgba(43, 39, 33, .16);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #ebe6da;
-    --paper: #262420;
-    --line: #464137;
-    --muted: #9a9385;
-    --stripe: #55503f;
-    --desk-a: #161512;
-    --desk-b: #1d1b17;
-    --shade: rgba(0, 0, 0, .35);
-  }
 }
 
 * { box-sizing: border-box; }
