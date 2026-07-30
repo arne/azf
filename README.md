@@ -5,8 +5,9 @@ Static landing page for `azf.no`, the internal domain for Arne Skaar Fismen.
 Static HTML with self-hosted IBM Plex fonts — no build step, no dependencies.
 
 Styled after Mac OS System 7: pinstriped title bar, close box, hard 1px borders
-and unblurred drop shadows, on a 50% dithered checkerboard desktop. Dark mode
-swaps in the Game Boy DMG four-tone palette.
+and unblurred drop shadows, on a dithered checkerboard desktop. The palette is
+near-monochrome and warmed slightly toward beige; nothing is pure black or
+pure white.
 
 ## Layout
 

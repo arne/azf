@@ -22,23 +22,29 @@
   src: url("fonts/IBMPlexMono-Medium-Latin1.woff2") format("woff2");
 }
 
-/* System 7: black on white, and the desktop is a 50% dither of the two. */
+/* Near-monochrome, warmed a few degrees toward beige. Nothing is pure
+   black or pure white — that was what read as cheap. */
 :root {
-  --ink: #000000;
-  --paper: #ffffff;
-  --desk-a: #000000;
-  --desk-b: #ffffff;
-  --muted: #55565a;
+  --ink: #2b2721;
+  --paper: #fbf9f4;
+  --line: #3f3a31;
+  --muted: #6d675c;
+  --stripe: #b6afa1;
+  --desk-a: #cfc9bb;
+  --desk-b: #ded9cd;
+  --shade: rgba(43, 39, 33, .16);
 }
 
-/* Dark mode swaps in the Game Boy DMG four-tone palette. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #0f380f;
-    --paper: #9bbc0f;
-    --desk-a: #0f380f;
-    --desk-b: #306230;
-    --muted: #26521f;
+    --ink: #ebe6da;
+    --paper: #262420;
+    --line: #464137;
+    --muted: #9a9385;
+    --stripe: #55503f;
+    --desk-a: #161512;
+    --desk-b: #1d1b17;
+    --shade: rgba(0, 0, 0, .35);
   }
 }
 
@@ -54,7 +60,9 @@ body {
   color: var(--ink);
   font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  /* 2px checkerboard == the classic 50% dithered desktop pattern */
+  -webkit-font-smoothing: antialiased;
+  /* The dithered desktop, but at low contrast so it reads as texture
+     rather than noise. */
   background-color: var(--desk-b);
   background-image: repeating-conic-gradient(
     var(--desk-a) 0% 25%, var(--desk-b) 0% 50%
@@ -64,27 +72,28 @@ body {
 
 .window {
   width: 100%;
-  max-width: 24rem;
+  max-width: 25rem;
   background: var(--paper);
-  border: 1px solid var(--ink);
-  /* Hard-edged drop shadow — no blur existed in 1991. */
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  /* Hard-edged, but a translucent warm grey rather than solid black. */
+  box-shadow: 3px 3px 0 var(--shade);
 }
 
 .titlebar {
   position: relative;
   display: flex;
   align-items: center;
-  height: 20px;
-  padding: 0 6px;
-  border-bottom: 1px solid var(--ink);
-  /* Six horizontal pinstripes, the System 7 "active window" tell. */
+  height: 22px;
+  padding: 0 7px;
+  border-bottom: 1px solid var(--line);
+  /* Six pinstripes, softened from black to a warm grey. */
   background-image: repeating-linear-gradient(
     to bottom,
-    var(--ink) 0px, var(--ink) 1px,
+    var(--stripe) 0px, var(--stripe) 1px,
     var(--paper) 1px, var(--paper) 3px
   );
-  background-position: 0 3px;
+  background-position: 0 4px;
   background-size: 100% 3px;
   background-repeat: repeat-y;
 }
@@ -94,39 +103,41 @@ body {
   height: 11px;
   flex: none;
   background: var(--paper);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 1px;
 }
 
 .title {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  padding: 0 8px;
+  padding: 0 10px;
   /* Opaque padding punches a gap in the pinstripes behind the text. */
   background: var(--paper);
   font-size: .75rem;
   font-weight: 500;
+  letter-spacing: .01em;
   white-space: nowrap;
 }
 
 .content {
-  padding: 2rem 1.75rem;
+  padding: 2.75rem 2rem 3rem;
   text-align: center;
 }
 
 h1 {
-  margin: 0 0 .75rem;
+  margin: 0 0 1rem;
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 500;
-  letter-spacing: -.01em;
+  letter-spacing: -.02em;
 }
 
 p {
   margin: 0;
   font-size: .9375rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -138,13 +149,13 @@ p {
 /* Classic rounded push button. */
 .button {
   display: inline-block;
-  margin-top: 1.5rem;
-  padding: .3rem 1.1rem;
+  margin-top: 1.75rem;
+  padding: .35rem 1.25rem;
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 9px;
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--shade);
   font-size: .8125rem;
   font-weight: 500;
   text-decoration: none;
