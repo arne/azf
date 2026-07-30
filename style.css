@@ -38,9 +38,21 @@
 
 * { box-sizing: border-box; }
 
+/* The canvas shows through behind everything when iOS rubber-bands past the
+   end of the page, so it has to carry the desktop colour too — otherwise
+   that overscroll gutter flashes white. */
+html {
+  background-color: var(--desk-b);
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
+  /* svh is the viewport minus Safari's collapsed toolbars. Plain vh is
+     taller than what you can actually see on iOS, which is what was
+     producing a scrollbar on a page that fits. */
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
