@@ -2,12 +2,17 @@
 
 Static landing page for `azf.no`, the internal domain for Arne Skaar Fismen.
 
-A single `index.html` with inlined CSS and self-hosted IBM Plex fonts — no build
-step, no dependencies.
+Static HTML with self-hosted IBM Plex fonts — no build step, no dependencies.
+
+Styled after Mac OS System 7: pinstriped title bar, close box, hard 1px borders
+and unblurred drop shadows, on a 50% dithered checkerboard desktop. Dark mode
+swaps in the Game Boy DMG four-tone palette.
 
 ## Layout
 
     index.html   the page
+    404.html     not-found page, same window chrome
+    style.css    shared styles and @font-face rules
     _headers     Cloudflare Pages cache headers
     fonts/       IBM Plex Sans (400/500) + IBM Plex Mono (500), Latin1 subsets
 
